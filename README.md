@@ -1,46 +1,46 @@
 # Dot Explorer
 
-Gerenciador de arquivos para terminal, escrito em C com `ncurses`. A interface apresenta dois painéis lado a lado para navegação e operações com arquivos.
+A terminal file manager written in C with `ncurses`. It features a dual-pane side-by-side interface for directory browsing and file operations.
 
-> O programa ainda está em desenvolvimento. Faça cópias de segurança dos arquivos importantes antes de usar operações de exclusão, movimentação ou cópia.
+> The project is currently under active development. Please back up important files before performing delete, move, or copy operations.
 
-## Recursos
+## Features
 
-- Navegação entre diretórios e histórico por painel.
-- Filtro incremental por nome.
-- Seleção múltipla, copiar, recortar, colar, renomear, criar e excluir.
-- Ordenação por nome, tamanho e data.
-- Cópia de arquivo único em segundo plano, com cancelamento por `Esc`.
+- Directory navigation and history tracking per pane.
+- Incremental filtering by name.
+- Multi-selection, copy, cut, paste, rename, create, and delete.
+- Sorting by name, size, and date.
+- Background single-file copy with cancellation via `Esc`.
 
-## Atalhos
+## Keybindings
 
-| Tecla | Ação |
+| Key | Action |
 | --- | --- |
-| `Tab` | Alternar o painel ativo |
-| `k` / `↑` | Mover seleção para cima |
-| `j` / `↓` | Mover seleção para baixo |
-| `Enter` / `→` | Abrir diretório ou arquivo selecionado |
-| `h` / `←` / `Backspace` | Voltar ao diretório pai |
-| `Ctrl+O` | Voltar no histórico do painel ativo |
-| `Ctrl+]` | Avançar no histórico do painel ativo |
-| `r` | Atualizar o diretório |
-| `/` | Filtrar entradas por nome |
-| `Space` | Marcar ou desmarcar a entrada selecionada |
-| `c` / `x` / `p` | Copiar / recortar / colar |
-| `d` / `R` | Excluir / renomear entrada |
-| `n` / `N` | Criar arquivo / diretório |
-| `s` / `S` / `D` | Ordenar por nome / tamanho / data |
-| `i` | Exibir propriedades |
-| `q` | Sair |
-| `Esc` | Cancelar uma cópia em andamento |
+| `Tab` | Switch active pane |
+| `k` / `↑` | Move selection up |
+| `j` / `↓` | Move selection down |
+| `Enter` / `→` | Open selected directory or file |
+| `h` / `←` / `Backspace` | Go to parent directory |
+| `Ctrl+O` | Go back in active pane history |
+| `Ctrl+]` | Go forward in active pane history |
+| `r` | Refresh directory |
+| `/` | Filter entries by name |
+| `Space` | Toggle selection for current entry |
+| `c` / `x` / `p` | Copy / cut / paste |
+| `d` / `R` | Delete / rename entry |
+| `n` / `N` | Create file / directory |
+| `s` / `S` / `D` | Sort by name / size / date |
+| `i` | Show file properties |
+| `q` | Quit |
+| `Esc` | Cancel an ongoing copy operation |
 
-O painel ativo é realçado. As operações de copiar, recortar e colar usam a seleção e o diretório do painel ativo.
+The active pane is visually highlighted. Copy, cut, and paste operations operate on the selection and directory of the active pane.
 
-## Requisitos e Compilação
+## Requirements and Building
 
-Requisitos: GCC ou Clang, CMake, `ncursesw` e suporte a pthreads.
+Requirements: GCC or Clang, CMake, `ncursesw`, and pthread support.
 
-No Debian ou Ubuntu:
+On Debian or Ubuntu:
 
 ```sh
 sudo apt-get install build-essential libncurses-dev
@@ -48,8 +48,8 @@ cmake --build build
 ./dot-explorer
 ```
 
-No Windows, use o ambiente **MSYS2 MinGW-w64** com GCC, CMake, ncurses e pthreads instalados. Abra o terminal MinGW-w64, execute `cmake --build build` e inicie o executável produzido pelo ambiente. O workflow de CI deste repositório valida Linux com GCC e Clang; Windows não é coberto pela CI.
+On Windows, use the **MSYS2 MinGW-w64** environment with GCC, CMake, ncurses, and pthreads installed. Open the MinGW-w64 terminal, run `cmake --build build`, and run the resulting executable. The CI workflow in this repository tests Linux with GCC and Clang; Windows is not currently covered by CI.
 
-## Organização dos Headers
+## Header Organization
 
-Headers de implementação e contratos entre módulos ficam em `src/` e são internos ao aplicativo. `include/` fica reservado para uma futura API pública destinada a consumidores externos; atualmente o projeto não expõe essa API.
+Implementation headers and contracts between modules reside in `src/` and are internal to the application. `include/` is reserved for a future public API intended for external consumers; the project does not currently expose such an API.
